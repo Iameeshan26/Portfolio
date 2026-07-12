@@ -56,6 +56,16 @@ export const portfolioData = {
         "Deployed via Flask API for real-time inference and performance evaluation.",
       ],
     },
+    {
+    title: "ResumeAssistRAG",
+    technologies: ["Python", "LangChain", "Google Gemini", "FAISS", "Flask", "RAG"],
+    description: "Built an AI-powered resume analysis platform using Retrieval-Augmented Generation (RAG) for ATS evaluation and personalized resume optimization.",
+    points: [
+      "Designed a RAG pipeline with LangChain and FAISS to retrieve resume context and generate targeted improvement suggestions using Google Gemini.",
+      "Implemented resume parsing, ATS keyword analysis, and job-description matching to provide personalized optimization recommendations.",
+      "Developed Flask REST APIs for semantic retrieval, AI-assisted resume evaluation, and contextual career guidance with low-latency document search.",
+      ],
+    },
   ],
   experience: {
     role: "Gen AI Intern",
