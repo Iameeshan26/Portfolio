@@ -1,31 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title desc">
 <title id="title">FoodLens image-analysis pipeline</title>
 <desc id="desc">An illustrated meal image feeds Gemini analysis through Django, followed by editable meal details and saved history.</desc>
 <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b111a"/><stop offset="1" stop-color="#142438"/></linearGradient><radialGradient id="plate"><stop stop-color="#243953"/><stop offset="1" stop-color="#152332"/></radialGradient></defs>
 <rect width="600" height="320" fill="url(#bg)"/>
 <g font-family="Arial,sans-serif" fill="#d5e2f2">
-<text x="28" y="30" font-size="11" letter-spacing="2" fill="#9db7d9">FOODLENS · ILLUSTRATED WORKFLOW</text>
-<text x="28" y="60" font-size="23" font-weight="bold">From photo to meal history</text>
+
+
 <rect x="25" y="86" width="178" height="184" rx="7" fill="#101b29" stroke="#415e7e"/>
 <circle cx="114" cy="170" r="65" fill="url(#plate)" stroke="#93a9c3" stroke-width="2"/>
 <circle cx="114" cy="170" r="54" fill="none" stroke="#4b6582"/>
 <path d="M75 156 Q89 125 112 147T148 157 Q166 181 141 198T90 198 Q67 184 75 156Z" fill="#8c7656" stroke="#c0a77d"/>
 <path d="M91 144l10-9 15 4-4 16-18 4zm40 27 14-10 10 12-6 18-14-2zm-49 9 8-8 13 8-4 12-15 1z" fill="#577e67" stroke="#9cb9a2"/>
 <path d="M58 129V111H76M152 111h18v18M58 211v18h18m76 0h18v-18" stroke="#80b8ff" stroke-width="2" fill="none"/>
-<text x="114" y="253" font-size="12" text-anchor="middle">Meal photo</text>
+
 <path d="M212 177H252" stroke="#83b7ff" stroke-width="2" stroke-dasharray="5 5"/><path d="m245 171 8 6-8 6" fill="none" stroke="#83b7ff" stroke-width="2"/>
 <rect x="260" y="120" width="130" height="112" rx="6" fill="#182d45" stroke="#83b7ff"/>
 <path d="M325 136l8 20 20 8-20 8-8 20-8-20-20-8 20-8z" fill="#8cbcff"/>
-<text x="325" y="207" text-anchor="middle" font-size="13" font-weight="bold">Gemini API</text>
-<text x="325" y="224" text-anchor="middle" font-size="10" fill="#b3c4d9">Django input</text>
+
+
 <path d="M398 177h31" stroke="#83b7ff" stroke-width="2" stroke-dasharray="5 5"/><path d="m422 171 8 6-8 6" fill="none" stroke="#83b7ff" stroke-width="2"/>
 <rect x="438" y="91" width="138" height="79" rx="5" fill="#172638" stroke="#527598"/>
-<text x="450" y="112" font-size="12" font-weight="bold">Editable result</text>
+
 <path d="M450 127h76m-76 12h97m-97 12h58" stroke="#8aa6c4" stroke-width="3" stroke-linecap="round"/>
 <path d="M507 174v21" stroke="#80b8ff" stroke-width="2" stroke-dasharray="4 4"/>
 <ellipse cx="507" cy="205" rx="53" ry="15" fill="#2a4966" stroke="#86a6c6"/>
 <path d="M454 205v35c0 20 106 20 106 0v-35" fill="#1c324a" stroke="#86a6c6"/>
 <ellipse cx="507" cy="205" rx="53" ry="15" fill="#2a4966" stroke="#86a6c6"/>
-<text x="507" y="241" font-size="11" text-anchor="middle">MySQL history</text>
-<text x="28" y="297" font-size="11" fill="#9db7d9">Photo analysis → review → stored meal details</text>
+
+
 </g></svg>

@@ -173,3 +173,28 @@ html{scroll-padding-top:0}
 .mobile-resume{display:none}
 .site-header{background:#030405f7}
 @media(max-width:767px){.mobile-resume{display:flex;align-items:center;justify-content:center;margin-left:auto;margin-right:14px;color:#d6e1ef;width:32px;height:44px}.site-header .wordmark{font-size:clamp(.83rem,4vw,1rem)}}
+
+/* Journey constellation and contact sphere */
+.journey-map{max-width:480px;margin-top:44px;padding:20px 18px 16px;border:1px solid #24364c;border-radius:5px;background:radial-gradient(ellipse at 70% 35%,#11233880,#080b11 75%)}
+.journey-map-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.journey-map-heading span{font-size:.65rem;margin:0}
+.journey-route{display:block;width:100%;height:auto;margin:10px 0 0}
+.journey-travel{animation:journey-drift 4s linear infinite}
+@keyframes journey-drift{to{stroke-dashoffset:-48}}
+[data-motion=off] .journey-travel{animation:none}
+.journey-milestone-buttons{display:flex;flex-wrap:wrap;gap:7px}
+.journey-milestone-buttons button{padding:7px 9px;border:1px solid #30445e;border-radius:3px;font:10px var(--mono);color:#b6c8dd;background:#101a27}
+.journey-milestone-buttons button[aria-pressed=true]{border-color:#83b7ff;color:#e0edff;background:#1d3b5c}
+.journey-map-detail{padding-top:15px;min-height:115px}
+.journey-map-detail .eyebrow{margin:0 0 8px;color:#a0c7f7}
+.journey-map-detail h3{font-size:1.05rem;font-weight:500;margin:0 0 6px}
+.journey-map-detail p:last-child{font-size:.83rem;color:#a7b7ca;margin-bottom:0}
+.timeline article.journey-active .timeline-dot{border-color:#b6d8ff;background:#579aff;box-shadow:0 0 11px #579aff80}
+.contact-section{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:3%;align-items:center}
+.contact-copy{position:relative;z-index:1}
+.contact-copy>.eyebrow{margin-bottom:40px;color:#9ca9bb}
+.contact-copy>p:not(.eyebrow){color:#a0adbe;font-size:1rem}
+.contact-copy h2{font-size:clamp(3.6rem,5.5vw,6.6rem)}
+.contact-sphere{width:100%;aspect-ratio:1;max-width:650px;justify-self:center;position:relative;touch-action:pan-y}
+.contact-sphere canvas,.contact-sphere svg{display:block;width:100%;height:100%;position:absolute;inset:0}
+@media(max-width:767px){.journey-map{margin-top:28px;padding:15px}.contact-section{grid-template-columns:1fr;gap:16px}.contact-copy h2{font-size:clamp(3rem,10vw,4.5rem)}.contact-sphere{width:min(100%,380px);margin:0 auto}.contact-copy>.eyebrow{margin-bottom:28px}}

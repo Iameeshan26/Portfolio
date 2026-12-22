@@ -55,7 +55,7 @@ test('subpath assets, internal links and external contact references',async({pag
  const invalid=await page.evaluate(()=>Array.from(document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')).map(a=>a.hash).filter(hash=>!document.getElementById(hash.slice(1))));
  expect(invalid).toEqual([]);
  for(const name of ['GitHub','LinkedIn','Résumé']) await expect(page.getByRole('link',{name,exact:true})).toHaveAttribute('href',/^(https:\/\/|.*\.pdf$)/);
- for(const path of ['favicon.svg','images/portrait.webp','images/social-preview.jpg','images/projects/expenses.svg','images/projects/ticketing.svg','images/projects/foodlens.svg','images/projects/vayu.svg','images/projects/journal.svg','images/projects/resolvex.webp','images/projects/logistics.webp','images/projects/locus.webp','images/projects/fracture.svg','resume/Eeshan_Karteek_Resume.pdf']){
+ for(const path of ['favicon.svg','images/portrait.webp','images/social-preview.jpg','images/projects/expenses.svg','images/projects/ticketing.svg','images/projects/foodlens.svg','images/projects/vayu.svg','images/projects/journal.svg','images/projects/resolvex.svg','images/projects/logistics.svg','images/projects/locus.svg','images/projects/fracture.svg','resume/Eeshan_Karteek_Resume.pdf']){
   const response=await page.request.get('./'+path);
   expect(response.ok(),path).toBeTruthy();
   expect(response.headers()['content-type'],path).not.toContain('text/html');
@@ -95,4 +95,21 @@ test('all project artwork decodes in cards and the two repaired case studies', a
   await expect.poll(()=>image.evaluate(el=>el instanceof HTMLImageElement&&el.complete&&el.naturalWidth>0)).toBe(true);
   await page.keyboard.press('Escape');
  }
+});
+
+test('journey milestone selection and contact sphere respect motion settings',async({page,isMobile})=>{
+ await page.goto('./#journey');
+ await page.getByRole('button',{name:'FOUNDATIONS',exact:true}).click();
+ await expect(page.locator('.journey-map-detail')).toContainText('B.Tech');
+ await expect(page.locator('.timeline article.journey-active')).toContainText('B.Tech');
+ await page.getByRole('button',{name:'FULL STACK',exact:true}).click();
+ await expect(page.locator('.journey-map-detail')).toContainText('Zdotapps');
+ await page.goto('./#connection');
+ const sphere=page.locator('.contact-sphere canvas');
+ await expect(sphere).toBeInViewport();
+ await expect.poll(()=>sphere.evaluate(el=>{const c=el as HTMLCanvasElement;return c.getContext('2d')!.getImageData(0,0,c.width,c.height).data.some(v=>v>0)})).toBe(true);
+ if(!isMobile)await sphere.hover({position:{x:100,y:60}});
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await expect(page.locator('.contact-sphere canvas')).toHaveCount(0);
+ await expect(page.locator('.contact-sphere svg')).toBeVisible();
 });

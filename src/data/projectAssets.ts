@@ -2,10 +2,10 @@ import {projects} from './projects';
 
 export const projectAssets = projects.map(project=>({
  project:project.id,
- path:`images/projects/${project.cover??project.id+'.svg'}`,
+ path:`images/projects/${project.id+'.svg'}`,
  source:project.evidence,
- screenshot:!!project.cover,
- conceptual:!project.cover,
+ screenshot:false,
+ conceptual:true,
 }));
 export function validateProjectAssets(assets:readonly {project:string;path:string}[]){
  const paths=new Set<string>(),ids=new Set<string>();
