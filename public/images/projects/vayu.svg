@@ -1,1 +1,24 @@
-<svg viewBox="0 0 600 320" role="img" aria-label="Architecture from the public Vayu README and validation record." class="project-visual evidence-diagram"><rect width="600" height="320" fill="#0b111a"></rect><text x="28" y="32" class="evidence-kicker">IMPLEMENTATION EVIDENCE</text><text x="28" y="65" class="evidence-title">Intent router + retrieval</text><path d="M28 81H572" stroke="#435674"></path><g transform="translate(28 99)"><rect width="544" height="34" fill="#172231" rx="2"></rect><text x="10" y="22" class="evidence-key">FastAPI</text><text x="252" y="22" class="evidence-value">Intent-specific routing</text></g><g transform="translate(28 138)"><rect width="544" height="34" fill="#101924" rx="2"></rect><text x="10" y="22" class="evidence-key">SQLite</text><text x="252" y="22" class="evidence-value">Catalog and session data</text></g><g transform="translate(28 177)"><rect width="544" height="34" fill="#172231" rx="2"></rect><text x="10" y="22" class="evidence-key">BM25 + ChromaDB</text><text x="252" y="22" class="evidence-value">Rank fusion and source metadata</text></g><g transform="translate(28 216)"><rect width="544" height="34" fill="#101924" rx="2"></rect><text x="10" y="22" class="evidence-key">Gemini</text><text x="252" y="22" class="evidence-value">Cited synthesis / excerpt fallback</text></g><g transform="translate(28 255)"><rect width="544" height="34" fill="#172231" rx="2"></rect><text x="10" y="22" class="evidence-key">MCP stdio</text><text x="252" y="22" class="evidence-value">Shared planning calculators</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" role="img" aria-labelledby="title desc">
+<title id="title">Vayu drone intelligence architecture</title>
+<desc id="desc">A drone query enters the FastAPI intent router and uses structured catalog, hybrid document retrieval, or shared planning calculators.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b111a"/><stop offset="1" stop-color="#142438"/></linearGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#54799d" stroke-opacity=".11"/></pattern></defs>
+<rect width="600" height="320" fill="url(#bg)"/><rect width="600" height="320" fill="url(#grid)"/>
+<g font-family="Arial,sans-serif" fill="#d5e2f2">
+<text x="28" y="30" font-size="11" letter-spacing="2" fill="#9db7d9">VAYU · ILLUSTRATED ARCHITECTURE</text>
+<text x="28" y="60" font-size="23" font-weight="bold">Drone intelligence, grounded in sources</text>
+<g transform="translate(96 166)" stroke="#a6bed8" fill="#182c43">
+<path d="M-29-22L-52-46M29-22l23-24m-81 68-23 24m81-24 23 24" stroke-width="7" stroke-linecap="round"/>
+<rect x="-32" y="-24" width="64" height="48" rx="16" stroke-width="2"/><rect x="-15" y="-12" width="30" height="24" rx="5" stroke="#83b7ff"/>
+<ellipse cx="-55" cy="-49" rx="23" ry="6"/><ellipse cx="55" cy="-49" rx="23" ry="6"/><ellipse cx="-55" cy="49" rx="23" ry="6"/><ellipse cx="55" cy="49" rx="23" ry="6"/>
+<circle cx="-55" cy="-49" r="4" fill="#80b8ff"/><circle cx="55" cy="-49" r="4" fill="#80b8ff"/><circle cx="-55" cy="49" r="4" fill="#80b8ff"/><circle cx="55" cy="49" r="4" fill="#80b8ff"/>
+</g><text x="96" y="246" font-size="12" text-anchor="middle">Drone research query</text>
+<path d="M181 166h30" stroke="#80b8ff" stroke-width="2" stroke-dasharray="5 5"/>
+<rect x="216" y="126" width="138" height="80" rx="6" fill="#203954" stroke="#83b7ff" stroke-width="1.5"/>
+<text x="285" y="157" font-size="15" text-anchor="middle" font-weight="bold">FastAPI</text>
+<text x="285" y="180" font-size="12" text-anchor="middle">Intent router</text>
+<path d="M354 166h23v-56h24m-24 56h24m-24 0v64h24" fill="none" stroke="#80b8ff" stroke-width="2" stroke-dasharray="5 4"/>
+<g fill="#172638" stroke="#527598"><rect x="404" y="82" width="169" height="54" rx="5"/><rect x="404" y="142" width="169" height="54" rx="5"/><rect x="404" y="202" width="169" height="54" rx="5"/></g>
+<g font-size="13" font-weight="bold"><text x="418" y="104">SQLite catalog</text><text x="418" y="164">BM25 + ChromaDB</text><text x="418" y="224">MCP tools</text></g>
+<g font-size="11" fill="#aebfd6"><text x="418" y="121">Structured drone data</text><text x="418" y="181">Grounded retrieval</text><text x="418" y="241">Planning calculators</text></g>
+<text x="28" y="297" font-size="11" fill="#9db7d9">Intent routing → catalog / retrieved sources / deterministic tools</text>
+</g></svg>

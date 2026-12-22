@@ -80,3 +80,19 @@ test('shareable flagship case study and representative request lifecycle',async(
  await expect(dialog).not.toBeVisible();
  await expect(page).toHaveURL(/#creation/);
 });
+
+test('all project artwork decodes in cards and the two repaired case studies', async ({page})=>{
+ await page.goto('./#creation');
+ const images=page.locator('.project-card .project-art img');
+ await expect(images).toHaveCount(9);
+ for(const img of await images.all()){
+  await img.scrollIntoViewIfNeeded();
+  await expect.poll(()=>img.evaluate(el=>el instanceof HTMLImageElement&&el.complete&&el.naturalWidth>0)).toBe(true);
+ }
+ for(const name of ['FoodLens','Vayu']){
+  await page.getByRole('button',{name:`Open ${name} case study`,exact:true}).click();
+  const image=page.getByRole('dialog').locator('img.project-visual');
+  await expect.poll(()=>image.evaluate(el=>el instanceof HTMLImageElement&&el.complete&&el.naturalWidth>0)).toBe(true);
+  await page.keyboard.press('Escape');
+ }
+});

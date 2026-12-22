@@ -13,7 +13,8 @@ export default function ProjectArt({id,renderDiagram=false}:{kind:Project['kind'
   fracture:{heading:'Flask prediction pipeline',rows:[['/prediction','X-ray upload endpoint'],['VGG19','256 × 256 feature extractor'],['Saved scaler','Consistent feature scaling'],['Random Forest','Ten fracture classes'],['PIL','PDF report generation']]},
  };
  const visual=evidence[project.id];
- return <svg viewBox="0 0 600 320" role="img" aria-label={project.evidence} className="project-visual evidence-diagram">
+ return <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" role="img" aria-label={project.evidence} className="project-visual evidence-diagram">
+  <style>{`.evidence-kicker{font:12px monospace;letter-spacing:1.3px;fill:#9caec7}.evidence-title{font:23px Arial,sans-serif;fill:#edf2fb}.evidence-key{font:13px monospace;fill:#c1dcff}.evidence-value{font:12px Arial,sans-serif;fill:#d6dfeb}`}</style>
   <rect width="600" height="320" fill="#0b111a"/>
   <text x="28" y="32" className="evidence-kicker">IMPLEMENTATION EVIDENCE</text>
   <text x="28" y="65" className="evidence-title">{visual.heading}</text>
