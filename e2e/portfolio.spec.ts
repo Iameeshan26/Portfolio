@@ -55,7 +55,7 @@ test('subpath assets, internal links and external contact references',async({pag
  const invalid=await page.evaluate(()=>Array.from(document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')).map(a=>a.hash).filter(hash=>!document.getElementById(hash.slice(1))));
  expect(invalid).toEqual([]);
  for(const name of ['GitHub','LinkedIn','Résumé']) await expect(page.getByRole('link',{name,exact:true})).toHaveAttribute('href',/^(https:\/\/|.*\.pdf$)/);
- for(const path of ['favicon.svg','images/portrait.webp','images/social-preview.jpg','images/projects/expenses.svg','images/projects/ticketing.svg','images/projects/foodlens.svg','images/projects/vayu.svg','images/projects/journal.svg','images/projects/resolvex.svg','images/projects/logistics.svg','images/projects/locus.svg','images/projects/fracture.svg','resume/Eeshan_Karteek_Resume.pdf']){
+ for(const path of ['favicon.svg','images/portrait.webp','images/social-preview.jpg','images/projects/expenses-illustration.svg','images/projects/ticketing-illustration.svg','images/projects/foodlens-illustration.svg','images/projects/vayu-illustration.svg','images/projects/journal-illustration.svg','images/projects/resolvex-illustration.svg','images/projects/logistics-illustration.svg','images/projects/locus-illustration.svg','images/projects/fracture-illustration.svg','resume/Eeshan_Karteek_Resume.pdf']){
   const response=await page.request.get('./'+path);
   expect(response.ok(),path).toBeTruthy();
   expect(response.headers()['content-type'],path).not.toContain('text/html');
@@ -112,4 +112,17 @@ test('journey milestone selection and contact sphere respect motion settings',as
  await page.emulateMedia({reducedMotion:'reduce'});
  await expect(page.locator('.contact-sphere canvas')).toHaveCount(0);
  await expect(page.locator('.contact-sphere svg')).toBeVisible();
+});
+
+test('all three previously cached covers use their new pictorial URLs',async({page})=>{
+ await page.goto('./#creation');
+ for(const id of ['expenses','journal','ticketing']){
+  const cover=page.locator('#project-'+id+' .project-art img');
+  await cover.scrollIntoViewIfNeeded();
+  await expect(cover).toHaveAttribute('src',new RegExp(id+'-illustration\\.svg$'));
+  await expect.poll(()=>cover.evaluate(el=>(el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  const src=await cover.getAttribute('src');
+  const svg=await (await page.request.get(src!)).text();
+  expect(svg).not.toMatch(/IMPLEMENTATION EVIDENCE|<text|GET \/|POST \/|PUT \/|Request \+ scope/);
+ }
 });

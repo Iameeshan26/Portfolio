@@ -1,8 +1,10 @@
 import {projects} from './projects';
 
+export const projectIllustrationPath = (id:string) => `images/projects/${id}-illustration.svg`;
+
 export const projectAssets = projects.map(project=>({
  project:project.id,
- path:`images/projects/${project.id+'.svg'}`,
+ path:projectIllustrationPath(project.id),
  source:project.evidence,
  screenshot:false,
  conceptual:true,
