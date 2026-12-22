@@ -4,12 +4,12 @@ import {skills} from '../data/profile';
 
 // Levels reflect the type of evidence in the portfolio, not measured proficiency.
 export const competency = [
- {label:'JAVA / SPRING',level:3,projects:['expenses','ticketing','journal']},
- {label:'DATA',level:3,projects:['expenses','ticketing','journal','vayu']},
- {label:'APPLIED AI',level:3,projects:['foodlens','vayu']},
- {label:'FRONTEND',level:3,projects:['vayu']},
- {label:'TOOLS',level:2,projects:['journal']},
- {label:'CORE CS',level:2,projects:['ticketing','expenses']},
+ {label:'JAVA / SPRING',level:3,projects:['resolvex','expenses','ticketing','journal']},
+ {label:'DATA',level:3,projects:['resolvex','vayu','locus','expenses','ticketing','journal']},
+ {label:'APPLIED AI',level:3,projects:['foodlens','vayu','fracture','logistics']},
+ {label:'FRONTEND',level:3,projects:['resolvex','logistics','vayu','locus']},
+ {label:'TOOLS',level:2,projects:['resolvex','logistics','locus','journal']},
+ {label:'CORE CS',level:2,projects:['resolvex','logistics','fracture','ticketing','expenses']},
 ];
 const size=480, center={x:240,y:240},radius=155;
 const point=(index:number,scale=1)=>({x:center.x+Math.sin(index*Math.PI/3)*radius*scale,y:center.y-Math.cos(index*Math.PI/3)*radius*scale});
@@ -55,9 +55,9 @@ export default function Network({focus,selected,onPreview,onSelect,motion,qualit
     const easing=1-Math.exp(-dt*9);
     p.dx+=(dx*force-p.dx)*easing;p.dy+=(dy*force-p.dy)*easing;
     const scatter=(1-assembled)*38;
-    ctx.globalAlpha=assembled*(lit?.65:.24)*(.65+.35*Math.sin(t*Math.PI));
+    ctx.globalAlpha=assembled*(lit?.78:.33)*(.65+.35*Math.sin(t*Math.PI));
     ctx.fillStyle=lit?'#8ebaff':'#e0e7f0';
-    ctx.beginPath();ctx.arc(x+p.dx+Math.cos(p.seed*6.28)*scatter,y+p.dy+Math.sin(p.seed*6.28)*scatter,lit?1.05:.7,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(x+p.dx+Math.cos(p.seed*6.28)*scatter,y+p.dy+Math.sin(p.seed*6.28)*scatter,lit?1.15:.78,0,Math.PI*2);ctx.fill();
    }
    const pulse=vertices[active.current], phase=(elapsed*.7)%1;
    ctx.globalAlpha=.65*Math.sin(phase*Math.PI);ctx.fillStyle='#b7d6ff';
@@ -80,7 +80,7 @@ export default function Network({focus,selected,onPreview,onSelect,motion,qualit
    if(e.pointerType==='mouse'){
     const distances=vertices.map(v=>Math.hypot(v.x-x,v.y-y));
     const nearest=Math.min(...distances);
-    onPreview(nearest<55?distances.indexOf(nearest):null);
+    onPreview(nearest<68?distances.indexOf(nearest):null);
    }
   }} onPointerLeave={()=>{cursor.current={x:-1000,y:-1000};onPreview(null)}} onPointerUp={e=>{if(e.pointerType!=='mouse')cursor.current={x:-1000,y:-1000}}} onPointerCancel={()=>{cursor.current={x:-1000,y:-1000};onPreview(null)}}>
    <svg viewBox="0 0 480 480" aria-label="Six-axis competency radar" className="radar-svg">
@@ -90,7 +90,7 @@ export default function Network({focus,selected,onPreview,onSelect,motion,qualit
     </g>
     <polygon className="radar-area" points={polygon(vertices)}/>
     {vertices.map((p,i)=>{const next=vertices[(i+1)%6];return <line key={i} className={`radar-edge ${i===focus||(i+1)%6===focus?'lit':''}`} x1={p.x} y1={p.y} x2={next.x} y2={next.y}/>})}
-    {competency.map((c,i)=>{const p=vertices[i],label=point(i,1.18);return <g key={c.label} className={`radar-node ${focus===i?'lit':''}`} role="button" tabIndex={0} aria-label={`Select ${skills[i].name}, level ${c.level} of 3`} aria-pressed={selected===i} onClick={()=>{onSelect(i);onPreview(null)}} onFocus={()=>onPreview(i)} onBlur={()=>onPreview(null)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onSelect(i);onPreview(null)}}}>
+    {competency.map((c,i)=>{const p=vertices[i],label=point(i,1.18);return <g key={c.label} className={`radar-node ${focus===i?'lit':''}`} role="button" tabIndex={0} aria-label={`Select ${skills[i].name}, ${c.label}, level ${c.level} of 3`} aria-pressed={selected===i} onClick={()=>{onSelect(i);onPreview(null)}} onFocus={()=>onPreview(i)} onBlur={()=>onPreview(null)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onSelect(i);onPreview(null)}}}>
      <line x1={p.x} y1={p.y} x2={label.x} y2={label.y} stroke="transparent" strokeWidth="28"/><circle cx={p.x} cy={p.y} r="18" fill="transparent"/><circle className="node-ring" cx={p.x} cy={p.y} r="7"/><circle className="node-core" cx={p.x} cy={p.y} r="3"/>
      <text x={label.x} y={label.y} textAnchor="middle" dominantBaseline="middle">{c.label}</text>
     </g>})}

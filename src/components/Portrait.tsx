@@ -98,5 +98,5 @@ export default function Portrait({motion,quality}:{motion:boolean;quality:Qualit
    document.removeEventListener('visibilitychange',schedule);document.documentElement.removeEventListener('pointerleave',exit);
    for(const [key,fn] of Object.entries(events))window.removeEventListener(key,fn as EventListener)};
  },[motion,quality]);
- return <div className="portrait-wrap"><img ref={image} className="portrait" src={profile.portrait} fetchPriority="high" alt="Silver particle portrait of Eeshan Karteek"/>{motion&&<canvas ref={canvas} aria-hidden="true"/>}</div>
+ return <div className="portrait-wrap"><img ref={image} className="portrait" src={profile.portrait} fetchPriority="high" alt={`Silver particle portrait of ${profile.fullName}`}/>{motion&&<canvas ref={canvas} aria-hidden="true"/>}</div>
 }

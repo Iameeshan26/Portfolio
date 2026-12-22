@@ -3,7 +3,7 @@ export const profile = {
  name: 'Eeshan Dontaraju', fullName: 'D Eeshan Pavan Karteek', role: 'Software Engineer',
  email: 'eeshankarteek26@gmail.com', github: 'https://github.com/Iameeshan26', linkedin: 'https://linkedin.com/in/dontarajueeshan',
  resume: asset('resume/Eeshan_Karteek_Resume.pdf'), portrait: asset('images/portrait.webp'),
- summary: 'I build secure Java APIs and applications that use AI. I’m interested in how distributed systems stay reliable.',
+ summary: 'I build secure Java services, multi-tenant applications and AI-powered tools.',
 };
 export const chapters = [ ['identity','Home'], ['transformation','About'], ['knowledge','Expertise'], ['creation','Projects'], ['journey','Journey'], ['connection','Contact'] ] as const;
 export const skills = [
@@ -22,7 +22,7 @@ export const layers = [
  {name:'Infrastructure', tech:'Docker · Delivery', description:'A conceptual deployment boundary for the application and its dependencies. This diagram does not assert a live cloud deployment.'},
 ];
 export const experience = [
- {date:'2026 — 2027', title:'Full Stack Developer Intern', org:'Zdotapps', detail:'Currently pursuing an internship in full stack development.', meta:'CURRENTLY PURSUING', current:true},
+ {date:'2026 — 2027', title:'Full Stack Developer Intern', org:'Zdotapps', detail:'Currently completing a full stack development internship at Zdotapps.', meta:'CURRENTLY PURSUING', current:true},
  {date:'2025 — 2026', title:'Generative AI Intern', org:'SmartBridge · Remote, India', detail:'Built multimodal Gemini API workflows across five functional modules. Developed input handling, prompt construction, and API integration; tested 20+ user scenarios and edge cases.', meta:'DEC 2025 — MAR 2026'},
  {date:'2022 — 2026', title:'B.Tech · Computer Science', org:'Sri Venkateshwara College of Engineering', detail:'Specialization in Artificial Intelligence & Machine Learning. Foundations in data structures, object-oriented programming, databases, operating systems, and computer networks.', meta:'CGPA 8.93 / 10 · TIRUPATI'},
  {date:'CERTIFICATION', title:'Building Real-World AI Applications', org:'Google Cloud Skills Boost', detail:'Gemini and Imagen. Exploring practical applications of generative AI.', meta:'GEMINI & IMAGEN'},

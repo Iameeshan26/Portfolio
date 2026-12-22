@@ -15,7 +15,7 @@ test('direct links, reduced motion, mobile menu and no horizontal overflow',asyn
 });
 test('WebGL unavailable retains essential content',async({page})=>{await page.addInitScript(()=>{HTMLCanvasElement.prototype.getContext=(()=>null) as typeof HTMLCanvasElement.prototype.getContext;});await page.goto('./');await expect(page.getByRole('heading',{level:1})).toBeVisible();await page.getByRole('link',{name:/Explore my work/}).click();await page.getByRole('button',{name:'Open FoodLens case study'}).click();await expect(page.getByRole('dialog')).toBeVisible();});
 test('expertise radar and controls expose matching explanations',async({page})=>{await page.goto('./#knowledge');await page.getByRole('button',{name:/Applied intelligence From input/}).click();await expect(page.locator('#skill-2')).toBeVisible();await expect(page.locator('#skill-0')).toBeHidden();await page.getByRole('button',{name:/Select Data & persistence/}).click();await expect(page.locator('#skill-1')).toBeVisible();const node=page.getByRole('button',{name:/Select Frontend engineering/});await node.focus();await page.keyboard.press('Enter');await expect(node).toHaveAttribute('aria-pressed','true');await expect(page.locator('#skill-3')).toBeVisible();await expect(page.locator('#architecture')).toHaveCount(0);});
-test('all case studies are reachable by keyboard and restore focus',async({page})=>{await page.goto('./#creation');for(const name of ['Expense Tracker','Multi-Tenant Ticketing','FoodLens','Vayu','Journal API']){const trigger=page.getByRole('button',{name:`Open ${name} case study`,exact:true});await trigger.focus();await page.keyboard.press('Enter');await expect(page.getByRole('dialog')).toBeVisible();await expect(page.getByRole('dialog').getByRole('heading',{name,exact:true})).toBeVisible();await page.keyboard.press('Escape');await expect(trigger).toBeFocused();}});
+test('all case studies are reachable by keyboard and restore focus',async({page})=>{await page.goto('./#creation');for(const name of ['ResolveX','Last-Mile Logistics Optimizer','FoodLens','Vayu','Locus','Bone Fracture Classification','Expense Tracker','Multi-Tenant Ticketing','Journal API']){const trigger=page.getByRole('button',{name:`Open ${name} case study`,exact:true});await trigger.focus();await page.keyboard.press('Enter');await expect(page.getByRole('dialog')).toBeVisible();await expect(page.getByRole('dialog').getByRole('heading',{name,exact:true})).toBeVisible();await page.keyboard.press('Escape');await expect(trigger).toBeFocused();}});
 test('static portrait remains available with reduced motion and no model request',async({page})=>{
  const models:string[]=[];
  page.on('request',r=>{if(/\.(glb|obj)/.test(r.url()))models.push(r.url())});
@@ -55,7 +55,7 @@ test('subpath assets, internal links and external contact references',async({pag
  const invalid=await page.evaluate(()=>Array.from(document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')).map(a=>a.hash).filter(hash=>!document.getElementById(hash.slice(1))));
  expect(invalid).toEqual([]);
  for(const name of ['GitHub','LinkedIn','Résumé']) await expect(page.getByRole('link',{name,exact:true})).toHaveAttribute('href',/^(https:\/\/|.*\.pdf$)/);
- for(const path of ['favicon.svg','images/portrait.webp','images/social-preview.jpg','images/projects/expenses.svg','images/projects/ticketing.svg','images/projects/foodlens.svg','images/projects/vayu.svg','images/projects/journal.svg','resume/Eeshan_Karteek_Resume.pdf']){
+ for(const path of ['favicon.svg','images/portrait.webp','images/social-preview.jpg','images/projects/expenses.svg','images/projects/ticketing.svg','images/projects/foodlens.svg','images/projects/vayu.svg','images/projects/journal.svg','images/projects/resolvex.webp','images/projects/logistics.webp','images/projects/locus.webp','images/projects/fracture.svg','resume/Eeshan_Karteek_Resume.pdf']){
   const response=await page.request.get('./'+path);
   expect(response.ok(),path).toBeTruthy();
   expect(response.headers()['content-type'],path).not.toContain('text/html');
@@ -65,4 +65,18 @@ test('subpath assets, internal links and external contact references',async({pag
  const prefix=new URL('.',page.url()).pathname;
  expect(local.filter(url=>!new URL(url).pathname.startsWith(prefix))).toEqual([]);
  expect(failed).toEqual([]);
+});
+
+test('shareable flagship case study and representative request lifecycle',async({page})=>{
+ await page.goto('./#project-resolvex');
+ const dialog=page.getByRole('dialog');
+ await expect(dialog).toBeVisible();
+ await expect(dialog.getByRole('heading',{name:'ResolveX',exact:true})).toBeVisible();
+ await dialog.getByRole('button',{name:/Ticket DB \+ outbox/}).click();
+ await expect(dialog.getByRole('status').filter({hasText:'commit atomically'})).toBeVisible();
+ await dialog.getByRole('button',{name:'Next step →'}).click();
+ await expect(dialog.getByRole('status').filter({hasText:'Background publisher'})).toBeVisible();
+ await page.keyboard.press('Escape');
+ await expect(dialog).not.toBeVisible();
+ await expect(page).toHaveURL(/#creation/);
 });
